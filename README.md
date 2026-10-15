@@ -14,7 +14,18 @@ Bienvenido al repositorio oficial de **.jar Company**.
 
 ---
 
-## 📄 Documentación y Compromisos
+## Documentación y Compromisos
 
-* **Contrato de equipo:** Puedes consultar y descargar el documento firmado de acuerdos y normativas internas del equipo en el siguiente enlace:  
-  👉 [Ver Contrato de Equipo](./Contrato.pdf)
+* **Contrato de equipo:** Puedes consultar y descargar el documento firmado de acuerdos y normativas internas del equipo en el siguiente enlace:
+
+[Ver Contrato de Equipo](./Contrato.pdf)
+
+---
+
+**[Acceso al Pitch Deck]
+
+---
+
+
+
+
