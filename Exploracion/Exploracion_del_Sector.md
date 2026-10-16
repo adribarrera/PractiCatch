@@ -49,3 +49,33 @@ Mediana empresa
 
 (Grandes Consultoras y Portales de Empleo Consolidados)
 ![Estructura Linkedin](./img/organigrama_linkedin.png)
+## Organigrama de LinkedIn
+
+### Estructura organizativa
+
+LinkedIn presenta una **estructura organizativa jerárquica y funcional**, característica de las grandes empresas tecnológicas. En la parte superior se encuentra **Dan Shapero, CEO de LinkedIn**, encargado de establecer la estrategia, tomar decisiones y supervisar el funcionamiento de la compañía.
+
+Por debajo del CEO se encuentran los responsables de diferentes departamentos especializados, que trabajan de forma coordinada para alcanzar los objetivos empresariales.
+
+### Principales departamentos y funciones
+
+- **Dirección general:** define la estrategia y supervisa todas las áreas de la empresa.
+- **Dirección y gestión:** coordina las operaciones y garantiza el cumplimiento de objetivos.
+- **Monetización y operaciones:** desarrolla estrategias para generar ingresos y mejorar la rentabilidad.
+- **Comunicación:** gestiona la imagen corporativa y las relaciones con los medios.
+- **Marketing:** promociona los servicios, atrae usuarios y desarrolla campañas publicitarias.
+- **Asuntos legales:** garantiza el cumplimiento normativo y la protección de datos.
+- **Recursos humanos:** gestiona la contratación, formación y bienestar de los trabajadores.
+- **Tecnología e infraestructura:** mantiene la plataforma, sus servidores y la seguridad informática.
+- **Inteligencia artificial:** desarrolla sistemas de recomendación y automatización para mejorar los servicios.
+- **Desarrollo de negocio:** identifica oportunidades comerciales y establece alianzas estratégicas.
+- **Coordinación estratégica:** facilita la comunicación entre departamentos y apoya las decisiones de la dirección.
+- **Finanzas:** controla los presupuestos, analiza los resultados económicos y planifica los recursos financieros.
+
+### Análisis y conclusión
+
+La estructura de LinkedIn destaca por la **especialización de sus departamentos**, lo que permite distribuir responsabilidades y gestionar una plataforma con millones de usuarios.
+
+A diferencia de una startup, donde una misma persona puede asumir varias funciones, LinkedIn cuenta con responsables especializados para cada área. Esto facilita la gestión de sus servicios a escala internacional, aunque requiere una mayor coordinación entre departamentos.
+
+En conclusión, su organización permite combinar el desarrollo tecnológico con la gestión empresarial, favoreciendo la eficiencia, la innovación y el crecimiento de la compañía.
