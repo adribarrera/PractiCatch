@@ -115,3 +115,28 @@ El sector de la intermediación laboral y la gestión del talento formativo pres
   - **Startups (Talentoo / .jar Company):** Modelo SaaS Freemium y cobro por éxito de colocación/servicio B2B, licencias por suscripción para centros privados/concertados y planes prémium para visibilidad de empresas.
   - **Mediana empresa (Cuatroochenta):** Contratos de desarrollo a medida, integración de sistemas corporativos y licencias anuales de software propietario y ciberseguridad.
   - **Gran empresa (LinkedIn):** Ingresos recurrentes masivos basados en soluciones de talento B2B, publicidad corporativa, y suscripciones individuales.
+
+---
+
+## 5. Tendencias y Oportunidades
+
+La confluencia tecnológica y normativa abre un abanico de oportunidades estratégicas para plataformas de intermediación:
+
+- **Generalización de la FP Dual y apertura universitaria:** El marco legal convierte las prácticas formativas en un requisito universal, multiplicando la demanda de herramientas digitales de gestión de estancias y convenios.
+- **Inteligencia Artificial y matching predictivo:** Uso de algoritmos de afinidad semántica y aprendizaje automático para conectar ofertas con candidatos según competencias, proyectos previos, disponibilidad y cercanía geográfica, minimizando la tasa de abandono de prácticas.
+- **Automatización documental y firma electrónica:** Integración de procesos de tramitación desatendida y firma digital con validez jurídica que reducen a minutos gestiones que antes tomaban semanas.
+- **Acreditación digital de competencias y microcredenciales:** Tendencia hacia insignias y certificados digitales verificables que permiten al alumnado convalidar sus habilidades prácticas directamente en su perfil profesional.
+- **Ciberseguridad y protección del dato (RGPD):** Gestión segura de datos académicos y personales mediante infraestructuras robustas y protocolos de privacidad.
+
+---
+
+## 6. Conclusiones Iniciales
+
+1. **Brecha de mercado desatendida:** Ni los portales de empleo generalistas (enfocados en puestos con contrato laboral) ni las aplicaciones institucionales de las administraciones públicas (rígidas y burocráticas) resuelven la necesidad de un ecosistema integral y ágil para las prácticas de FP y universitarias.
+
+2. **Escalabilidad de la estructura organizativa:**
+   - La estructura ágil y plana de una **startup** (tipo Talentoo) permite reaccionar con rapidez a los cambios de la legislación y validar producto rápidamente con centros piloto.
+   - A medida que la base de centros y empresas crece, es fundamental adoptar la especialización departamental de la **mediana empresa** (tipo Cuatroochenta), reforzando ciberseguridad, soporte técnico continuo y equipos comerciales B2B.
+   - El modelo de **gran tecnológica** (LinkedIn) establece el horizonte de referencia para la monetización de datos, la arquitectura en microservicios y la automatización mediante IA a gran escala.
+   
+3. **Propuesta de valor de .jar Company:** La compañía se posiciona en una ventana de oportunidad óptima para convertirse en el punto de encuentro estándar entre centros educativos, alumnado y empresas, combinando la tramitación administrativa con la dinamización activa del empleo juvenil.
