@@ -41,24 +41,49 @@ Características: Estructura global matricial orientada a producto y plataforma;
 La organización interna varía en función de la escala operativa de cada modelo empresarial:
 
 ### 3.1. Estructura Jerárquica
-Startup
+Startup - Talentoo
 ![Estructura Talentoo](./img/organigrama_talentoo.jpg)
 
-Mediana empresa
+Mediana empresa - Cuatroochenta
 ![Estructura Cuatroochenta](./img/organigrama_cuatroochenta.jpg)
 
-(Grandes Consultoras y Portales de Empleo Consolidados)
+Multinacional - Linkedin
 ![Estructura Linkedin](./img/organigrama_linkedin.png)
-## Organigrama de LinkedIn
 
-### Estructura organizativa
 
+
+## Estructura organizativa
+
+### Talentoo
+Talentoo presenta una **estructura organizativa jerárquica y funcional**, adaptada al modelo de plataforma digital y orientada a la agilidad operativa. En la cúspide se sitúa el **CEO & Fundador**, quien define las directrices estratégicas, el modelo de negocio y el rumbo general de la empresa.
+
+Bajo la dirección del CEO se articulan cuatro departamentos especializados que cubren el ciclo comercial, el desarrollo de la solución, la atracción del público objetivo y el soporte directo a los usuarios.
+
+#### Principales departamentos y funciones
+- **Dirección Comercial / Cuentas:** responsable de la captación y gestión continua de clientes y reclutadores.
+- **Marketing y Comunicación:** coordina la atracción de empresas y el despliegue de estrategias de selección en el ámbito B2B.
+- **Desarrollo Tecnológico (CTO):** lidera la construcción y evolución de la plataforma web, el mantenimiento de la infraestructura en la nube (*cloud*) y los algoritmos de *matching*.
+- **Operaciones y Soporte:** presta servicio de asistencia y resolución de incidencias para *recruiters*, empresas y usuarios generales de la herramienta.
+
+---
+
+### Cuatroochenta
+Cuatroochenta cuenta con una **estructura organizativa jerárquica y divisional/funcional**, diseñada para canalizar sus múltiples líneas de productos y servicios tecnológicos. El órgano de mayor nivel decisional es el **Consejo de Administración / Dirección General (CEO)**, responsable de la gobernanza, las finanzas globales y la alineación estratégica entre unidades de negocio.
+
+Directamente bajo la Dirección General operan cuatro grandes bloques departamentales que combinan el desarrollo de software paquetizado, la consultoría a medida, la ciberseguridad especializada y los servicios corporativos centrales.
+
+#### Principales departamentos y funciones
+- **Soluciones Cloud & Software Propio (SaaS):** diseña, comercializa y da soporte a productos de software empaquetado propios y plataformas ERP.
+- **Desarrollo a Medida y Movilidad:** enfocada en la creación y consultoría técnica de aplicaciones móviles (*apps*) y proyectos a medida para clientes.
+- **Ciberseguridad (Sofistic):** gestiona las operaciones de seguridad integral a través de servicios de ciberseguridad gestionada y la operativa de centros SOC.
+- **Operaciones Corporativas & Finanzas:** agrupa las funciones transversales indispensables para el grupo, incluyendo Marketing, Ventas corporativas y Recursos Humanos (RRHH).
+
+### LinkedIn
 LinkedIn presenta una **estructura organizativa jerárquica y funcional**, característica de las grandes empresas tecnológicas. En la parte superior se encuentra **Dan Shapero, CEO de LinkedIn**, encargado de establecer la estrategia, tomar decisiones y supervisar el funcionamiento de la compañía.
 
 Por debajo del CEO se encuentran los responsables de diferentes departamentos especializados, que trabajan de forma coordinada para alcanzar los objetivos empresariales.
 
 ### Principales departamentos y funciones
-
 - **Dirección general:** define la estrategia y supervisa todas las áreas de la empresa.
 - **Dirección y gestión:** coordina las operaciones y garantiza el cumplimiento de objetivos.
 - **Monetización y operaciones:** desarrolla estrategias para generar ingresos y mejorar la rentabilidad.
@@ -79,3 +104,4 @@ La estructura de LinkedIn destaca por la **especialización de sus departamentos
 A diferencia de una startup, donde una misma persona puede asumir varias funciones, LinkedIn cuenta con responsables especializados para cada área. Esto facilita la gestión de sus servicios a escala internacional, aunque requiere una mayor coordinación entre departamentos.
 
 En conclusión, su organización permite combinar el desarrollo tecnológico con la gestión empresarial, favoreciendo la eficiencia, la innovación y el crecimiento de la compañía.
+
