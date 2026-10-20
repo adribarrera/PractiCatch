@@ -83,7 +83,7 @@ LinkedIn presenta una **estructura organizativa jerárquica y funcional**, carac
 
 Por debajo del CEO se encuentran los responsables de diferentes departamentos especializados, que trabajan de forma coordinada para alcanzar los objetivos empresariales.
 
-### Principales departamentos y funciones
+#### Principales departamentos y funciones
 - **Dirección general:** define la estrategia y supervisa todas las áreas de la empresa.
 - **Dirección y gestión:** coordina las operaciones y garantiza el cumplimiento de objetivos.
 - **Monetización y operaciones:** desarrolla estrategias para generar ingresos y mejorar la rentabilidad.
@@ -98,7 +98,6 @@ Por debajo del CEO se encuentran los responsables de diferentes departamentos es
 - **Finanzas:** controla los presupuestos, analiza los resultados económicos y planifica los recursos financieros.
 
 ### Análisis y conclusión
-
 La estructura de LinkedIn destaca por la **especialización de sus departamentos**, lo que permite distribuir responsabilidades y gestionar una plataforma con millones de usuarios.
 
 A diferencia de una startup, donde una misma persona puede asumir varias funciones, LinkedIn cuenta con responsables especializados para cada área. Esto facilita la gestión de sus servicios a escala internacional, aunque requiere una mayor coordinación entre departamentos.
