@@ -22,7 +22,7 @@ Bienvenido al repositorio oficial de **.jar Company**.
 
 ---
 
-**[Acceso al Pitch Deck](./Exploracion/Exploracion_del_Sector.md)
+[Acceso al Pitch Deck](./Exploracion/Exploracion_del_Sector.md)
 
 ---
 
