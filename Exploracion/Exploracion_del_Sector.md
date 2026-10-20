@@ -44,16 +44,6 @@ La organización interna varía en función de la escala operativa de cada model
 Startup - Talentoo
 ![Estructura Talentoo](./img/organigrama_talentoo.jpg)
 
-Mediana empresa - Cuatroochenta
-![Estructura Cuatroochenta](./img/organigrama_cuatroochenta.jpg)
-
-Multinacional - Linkedin
-![Estructura Linkedin](./img/organigrama_linkedin.png)
-
-
-
-## Estructura organizativa
-
 ### Talentoo
 Talentoo presenta una **estructura organizativa jerárquica y funcional**, adaptada al modelo de plataforma digital y orientada a la agilidad operativa. En la cúspide se sitúa el **CEO & Fundador**, quien define las directrices estratégicas, el modelo de negocio y el rumbo general de la empresa.
 
@@ -65,7 +55,8 @@ Bajo la dirección del CEO se articulan cuatro departamentos especializados que 
 - **Desarrollo Tecnológico (CTO):** lidera la construcción y evolución de la plataforma web, el mantenimiento de la infraestructura en la nube (*cloud*) y los algoritmos de *matching*.
 - **Operaciones y Soporte:** presta servicio de asistencia y resolución de incidencias para *recruiters*, empresas y usuarios generales de la herramienta.
 
----
+Mediana empresa - Cuatroochenta
+![Estructura Cuatroochenta](./img/organigrama_cuatroochenta.jpg)
 
 ### Cuatroochenta
 Cuatroochenta cuenta con una **estructura organizativa jerárquica y divisional/funcional**, diseñada para canalizar sus múltiples líneas de productos y servicios tecnológicos. El órgano de mayor nivel decisional es el **Consejo de Administración / Dirección General (CEO)**, responsable de la gobernanza, las finanzas globales y la alineación estratégica entre unidades de negocio.
@@ -77,6 +68,9 @@ Directamente bajo la Dirección General operan cuatro grandes bloques departamen
 - **Desarrollo a Medida y Movilidad:** enfocada en la creación y consultoría técnica de aplicaciones móviles (*apps*) y proyectos a medida para clientes.
 - **Ciberseguridad (Sofistic):** gestiona las operaciones de seguridad integral a través de servicios de ciberseguridad gestionada y la operativa de centros SOC.
 - **Operaciones Corporativas & Finanzas:** agrupa las funciones transversales indispensables para el grupo, incluyendo Marketing, Ventas corporativas y Recursos Humanos (RRHH).
+
+Multinacional - Linkedin
+![Estructura Linkedin](./img/organigrama_linkedin.png)
 
 ### LinkedIn
 LinkedIn presenta una **estructura organizativa jerárquica y funcional**, característica de las grandes empresas tecnológicas. En la parte superior se encuentra **Dan Shapero, CEO de LinkedIn**, encargado de establecer la estrategia, tomar decisiones y supervisar el funcionamiento de la compañía.
@@ -104,3 +98,20 @@ A diferencia de una startup, donde una misma persona puede asumir varias funcion
 
 En conclusión, su organización permite combinar el desarrollo tecnológico con la gestión empresarial, favoreciendo la eficiencia, la innovación y el crecimiento de la compañía.
 
+---
+
+## 4. Necesidades y Volumen de Negocio
+
+El sector de la intermediación laboral y la gestión del talento formativo presenta necesidades críticas asociadas a un mercado en transformación regulatoria y operativa:
+
+### 4.1. Necesidades Identificadas del Mercado
+- **Cumplimiento legal y burocrático simplificado:** La obligatoriedad de la FP Dual para el 100% del alumnado exige la formalización masiva de convenios, acuerdos de formación y planes individuales, lo que colapsa la capacidad administrativa de centros y empresas colaboradoras.
+- **Trazabilidad y seguimiento en tiempo real:** Necesidad de sustituir los cuadernos de prácticas en papel o formularios estáticos por registros digitales de actividades, firmas telemáticas y evaluación competencial continua accesible para tutores docentes y laborales.
+- **Matching y captación efectiva:** Las empresas (especialmente PYMES) carecen de canales ágiles y centralizados para publicar vacantes formativas y filtrar perfiles según las competencias reales adquiridas en los ciclos.
+
+### 4.2. Volumen de Negocio y Segmentos
+- **Sector de la FP en España:** Más de **1.100.000 estudiantes matriculados** y más de **3.800 centros educativos** que requieren vincular anualmente a su alumnado con el tejido productivo.
+- **Modelos de monetización aplicables:**
+  - **Startups (Talentoo / .jar Company):** Modelo SaaS Freemium y cobro por éxito de colocación/servicio B2B, licencias por suscripción para centros privados/concertados y planes prémium para visibilidad de empresas.
+  - **Mediana empresa (Cuatroochenta):** Contratos de desarrollo a medida, integración de sistemas corporativos y licencias anuales de software propietario y ciberseguridad.
+  - **Gran empresa (LinkedIn):** Ingresos recurrentes masivos basados en soluciones de talento B2B, publicidad corporativa, y suscripciones individuales.
