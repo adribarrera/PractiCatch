@@ -35,3 +35,11 @@ Se descartan la Opción A por ser una solución insuficiente que no ataca el pro
 
 - Escalabilidad horizontal: Su diseño modular permite arrancar dando servicio a FP y expandirse de forma natural a prácticas curriculares y extracurriculares de grados y másteres universitarios.
 
+
+# Aspectos Innovadores
+## ¿Qué aporta .jarCompany frente a las alternativas existentes?
+
+- **Enfoque Transversal Multidisciplinar:** A diferencia de portales enfocados solo en perfiles TIC, la plataforma estructura taxonomías para todas las familias profesionales de FP (Sanidad, Fabricación Mecánica, Comercio, Administración, etc.).
+- **Trazabilidad Unificada (Triangulación Alumno - Centro - Empresa):** Integra en una sola vista el cuaderno de bitácora del estudiante, las firmas de conformidad del tutor laboral y la validación periódica del tutor docente.
+- **Filtrado por Competencias Específicas (Skill-Based Matchmaking):** Las empresas no buscan por currículum ciego, sino filtrando por módulos formativos superados y competencias técnicas acreditadas por el centro formativo.
+- **Optimización Documental:** Reducción drástica del tiempo de formalización de anexos y convenios mediante plantillas dinámicas y previsualización centralizada de acuerdos.
