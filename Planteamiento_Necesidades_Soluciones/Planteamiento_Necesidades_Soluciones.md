@@ -13,3 +13,25 @@ La implantación del nuevo marco regulatorio de la FP Dual generalizada obliga a
 - Alumnos de FP (todas las familias profesionales): Dificultad para encontrar empresas afines a su perfil y seguimiento opaco de su periodo de prácticas.
 - Tutores de centros educativos: Sobrecarga administrativa en la gestión de anexos y tutorización de decenas de alumnos de forma simultánea.
 - Empresas colaboradoras (PYMES y grandes corporaciones): Costes elevados y lentitud en la selección de perfiles en prácticas, sumado a la fricción de gestionar convenios heterogéneos.
+
+# Propuestas de Solución Alternativas
+
+Para abordar el problema, se han evaluado tres alternativas de solución viables, analizando sus ventajas e inconvenientes:
+
+| Propuesta | Ventajas | Inconvenientes |
+| --------- | -------- | -------------- |
+| **Opción A: Portal Transaccional de Ofertas de Prácticas** | - Implementación técnica rápida. <br>- Modelo de monetización simple (pago por publicación de oferta). | - No soluciona el problema de la burocracia ni el seguimiento. <br>- Fácilmente reproducible por portales de empleo consolidados. |
+| **Opción B: Plataforma Integral de Ciclo Completo (SaaS)** <br>*(Intermediación + Tramitación Documental + Cuaderno de Seguimiento)* | - Resuelve el flujo de principio a fin (captación, convenios y evaluación). <br>- Alto valor para centros y empresas (fidelización anual). | - Mayor complejidad en el diseño de base de datos y control de roles. <br>- Requiere una interfaz intuitiva para evitar curvas de aprendizaje elevadas. |
+| **Opción C: Módulo / Plugin de Integración para ERPs Educativos** <br>*(Extensión para plataformas institucionales existentes tipo Séneca)* | - Aprovecha la base de datos de los centros educativos. <br>- Cumplimiento normativo institucional directo. | - Dependencia técnica y burocrática de administraciones públicas. <br>- Cero atractivo y nula usabilidad para las empresas del sector privado.
+
+## Solución Seleccionada: Opción B (Plataforma Integral de Ciclo Completo)
+Se descartan la Opción A por ser una solución insuficiente que no ataca el problema del seguimiento y la Opción C por el bloqueo institucional que supone depender de sistemas públicos cerrados.
+
+### Criterios Objetivos de Selección:
+
+- Cobertura de la necesidad real: Es la única solución que digitaliza todo el ciclo de vida de la práctica: publicación → postulación → asignación de convenio → cuaderno de seguimiento semanal → evaluación final.
+
+- Modelo de negocio sólido (SaaS B2B): Permite diversificar ingresos mediante licencias para centros educativos privados/concertados y suscripciones para empresas, manteniendo la gratuidad para el alumnado.
+
+- Escalabilidad horizontal: Su diseño modular permite arrancar dando servicio a FP y expandirse de forma natural a prácticas curriculares y extracurriculares de grados y másteres universitarios.
+
