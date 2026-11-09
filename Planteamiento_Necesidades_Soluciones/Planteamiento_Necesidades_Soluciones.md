@@ -14,32 +14,52 @@ La implantación del nuevo marco regulatorio de la FP Dual generalizada obliga a
 - Tutores de centros educativos: Sobrecarga administrativa en la gestión de anexos y tutorización de decenas de alumnos de forma simultánea.
 - Empresas colaboradoras (PYMES y grandes corporaciones): Costes elevados y lentitud en la selección de perfiles en prácticas, sumado a la fricción de gestionar convenios heterogéneos.
 
-# Propuestas de Solución Alternativas
+# Propuesta de Solución: Plataforma Integral de Ciclo Completo (SaaS)
 
-Para abordar el problema, se han evaluado tres alternativas de solución viables, analizando sus ventajas e inconvenientes:
+Nuestra solución consiste en una plataforma web integral que digitaliza de principio a fin todo el ciclo de vida de las prácticas formativas, fusionando la gestión administrativa y el seguimiento pedagógico con un entorno social activo de comunicación e interacción directa.
 
-| Propuesta | Ventajas | Inconvenientes |
-| --------- | -------- | -------------- |
-| **Opción A: Portal Transaccional de Ofertas de Prácticas** | - Implementación técnica rápida. <br>- Modelo de monetización simple (pago por publicación de oferta). | - No soluciona el problema de la burocracia ni el seguimiento. <br>- Fácilmente reproducible por portales de empleo consolidados. |
-| **Opción B: Plataforma Integral de Ciclo Completo (SaaS)** <br>*(Intermediación + Tramitación Documental + Cuaderno de Seguimiento)* | - Resuelve el flujo de principio a fin (captación, convenios y evaluación). <br>- Alto valor para centros y empresas (fidelización anual). | - Mayor complejidad en el diseño de base de datos y control de roles. <br>- Requiere una interfaz intuitiva para evitar curvas de aprendizaje elevadas. |
-| **Opción C: Módulo / Plugin de Integración para ERPs Educativos** <br>*(Extensión para plataformas institucionales existentes tipo Séneca)* | - Aprovecha la base de datos de los centros educativos. <br>- Cumplimiento normativo institucional directo. | - Dependencia técnica y burocrática de administraciones públicas. <br>- Cero atractivo y nula usabilidad para las empresas del sector privado.
+## Justificación de la Elección
+Se apuesta directamente por este modelo integral frente a desarrollos parciales por los siguientes motivos clave:
 
-## Solución Seleccionada: Opción B (Plataforma Integral de Ciclo Completo)
-Se descartan la Opción A por ser una solución insuficiente que no ataca el problema del seguimiento y la Opción C por el bloqueo institucional que supone depender de sistemas públicos cerrados.
+1. **Resolución integral del flujo operativo:** Abarca desde la publicación de la oferta y la postulación hasta la firma de convenios, el cuaderno de bitácora semanal, la evaluación final y los canales directos de interacción.
+2. **Entorno de comunidad y comunicación en tiempo real:** Integra un feed dinámico de publicaciones y mensajería instantánea privada, permitiendo a empresas, tutores y alumnos resolver dudas, compartir convocatorias y hacer networking sin depender de correos externos.
+3. **Modelo de negocio sostenible (SaaS B2B):** Permite monetizar mediante licencias de software para centros formativos y suscripciones de contratación para empresas, asegurando que el acceso y uso sea 100% gratuito para el estudiante.
+4. **Escalabilidad horizontal:** Su arquitectura modular permite arrancar dando cobertura a todas las familias de Formación Profesional de España y expandirse progresivamente hacia las prácticas curriculares de grados y másteres universitarios.
 
-### Criterios Objetivos de Selección:
+# Stack Tecnológico y Recursos Técnicos
 
-- Cobertura de la necesidad real: Es la única solución que digitaliza todo el ciclo de vida de la práctica: publicación → postulación → asignación de convenio → cuaderno de seguimiento semanal → evaluación final.
+Para garantizar una solución desacoplada, escalable y mantenible con soporte para comunicación en tiempo real, se define el siguiente mapa tecnológico:
 
-- Modelo de negocio sólido (SaaS B2B): Permite diversificar ingresos mediante licencias para centros educativos privados/concertados y suscripciones para empresas, manteniendo la gratuidad para el alumnado.
+* **Frontend:** **React** (SPA interactiva orientada a componentes, gestión de estados complejos para feed interactivo y chat, navegación fluida sin recargas).
+* **Backend:** **Laravel** (API REST estructurada para la lógica de negocio, enrutamiento seguro y orquestación de datos relacionales).
+* **Persistencia / Base de Datos:** **MySQL / MariaDB** (Modelo relacional estricto con soporte polimórfico para interacciones sociales: usuarios, convenios, bitácoras, publicaciones, comentarios y mensajes).
+* **Seguridad y Autenticación:** **Laravel Sanctum / JWT** (Control de acceso robusto basado en roles: Alumno, Tutor de Centro y Tutor de Empresa).
+* **Comunicación en Tiempo Real (Sockets):** **Laravel Reverb + Laravel Echo** (Event broadcasting y canales privados para mensajería directa instantánea y notificaciones en vivo sin recargar la interfaz).
+* **Integración con Servicios Externos (API de Terceros):**
+  * *Opción prioritaria:* **Mapbox / OpenStreetMap (Nominatim)** para geolocalización de centros y empresas, visualización interactiva de ofertas y cálculo de proximidad.
+  * *(Pendiente de valorar)*: Integración de API de firma electrónica certificada (sandbox de Signaturit / DocuSign) para validación legal telemática de anexos.
+* **Infraestructura y Despliegue:**
+  * Control de versiones bajo estándar Git Flow con commits y documentación en inglés.
+  * *(Pendiente de valorar)*: Entorno de despliegue en nube pública (Vercel para frontend React; Render / Railway / VPS para backend Laravel y base de datos gestionada).
 
-- Escalabilidad horizontal: Su diseño modular permite arrancar dando servicio a FP y expandirse de forma natural a prácticas curriculares y extracurriculares de grados y másteres universitarios.
+---
 
+# Aspectos Innovadores y Diferenciación frente a la Competencia
 
-# Aspectos Innovadores
-## ¿Qué aporta .jarCompany frente a las alternativas existentes?
+Frente a portales generalistas (InfoJobs, LinkedIn) centrados exclusivamente en la oferta-demanda laboral y frente a las plataformas de las administraciones públicas (Séneca) limitadas a la burocracia rígida, la aportación diferencial de **.jar Company** se articula en torno a un único eje central:
 
-- **Enfoque Transversal Multidisciplinar:** A diferencia de portales enfocados solo en perfiles TIC, la plataforma estructura taxonomías para todas las familias profesionales de FP (Sanidad, Fabricación Mecánica, Comercio, Administración, etc.).
-- **Trazabilidad Unificada (Triangulación Alumno - Centro - Empresa):** Integra en una sola vista el cuaderno de bitácora del estudiante, las firmas de conformidad del tutor laboral y la validación periódica del tutor docente.
-- **Filtrado por Competencias Específicas (Skill-Based Matchmaking):** Las empresas no buscan por currículum ciego, sino filtrando por módulos formativos superados y competencias técnicas acreditadas por el centro formativo.
-- **Optimización Documental:** Reducción drástica del tiempo de formalización de anexos y convenios mediante plantillas dinámicas y previsualización centralizada de acuerdos.
+## Eje Innovador Central: Trazabilidad Unificada (Triangulación Alumno – Centro – Empresa)
+La verdadera innovación radica en romper los silos de información, creando un espacio compartido en tiempo real donde los tres actores clave interactúan de forma continua a lo largo de todo el periodo de prácticas.
+
+De este núcleo de trazabilidad unificada se desprenden las siguientes **subaportaciones de valor**:
+
+1. **Canal Social Activo (Feed de Publicaciones y Mensajería Directa):**  
+   Conexión bidireccional inmediata mediante mensajería privada 1 a 1 (para entrevistas rápidas, resolución de dudas o coordinación tutorial) y un muro de publicaciones donde centros y empresas anuncian novedades, eventos o vacantes urgentes.
+2. **Cuaderno de Bitácora Digital y Evaluación Dinámica:**  
+   El alumno registra su actividad diaria/semanal, el tutor de empresa valida las horas y competencias desarrolladas con un clic, y el tutor docente supervisa el progreso académico sin esperar al final del trimestre ni recopilar partes en papel.
+3. **Optimización Documental y Agilidad en Convenios:**  
+   Al disponer de los datos de las tres partes en un mismo ecosistema, la generación, revisión y validación de anexos y acuerdos de prácticas se automatiza en formatos estandarizados, reduciendo drásticamente la carga burocrática del profesorado.
+4. **Filtrado por Competencias Específicas (*Skill-Based Matchmaking*):**  
+   Aprovechando el seguimiento académico del centro, las empresas no criban currículums ciegos, sino perfiles validados según los módulos formativos superados y habilidades técnicas reales asociadas a cada título formativo.
+5. **Enfoque Transversal Multidisciplinar:**  
+   El sistema no se restringe a un solo sector (como el tecnológico), sino que incorpora taxonomías y competencias adaptadas a las 26 familias profesionales de la FP en España (Sanidad, Mecánica, Administración, Hostelería, etc.).
