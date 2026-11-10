@@ -53,13 +53,42 @@ La verdadera innovación radica en romper los silos de información, creando un 
 
 De este núcleo de trazabilidad unificada se desprenden las siguientes **subaportaciones de valor**:
 
-1. **Canal Social Activo (Feed de Publicaciones y Mensajería Directa):**  
+1. **Canal Social Activo (Feed de Publicaciones y Mensajería Directa):**
    Conexión bidireccional inmediata mediante mensajería privada 1 a 1 (para entrevistas rápidas, resolución de dudas o coordinación tutorial) y un muro de publicaciones donde centros y empresas anuncian novedades, eventos o vacantes urgentes.
-2. **Cuaderno de Bitácora Digital y Evaluación Dinámica:**  
+2. **Cuaderno Digital y Evaluación Dinámica:**
    El alumno registra su actividad diaria/semanal, el tutor de empresa valida las horas y competencias desarrolladas con un clic, y el tutor docente supervisa el progreso académico sin esperar al final del trimestre ni recopilar partes en papel.
-3. **Optimización Documental y Agilidad en Convenios:**  
+3. **Optimización Documental y Agilidad en Convenios:**
    Al disponer de los datos de las tres partes en un mismo ecosistema, la generación, revisión y validación de anexos y acuerdos de prácticas se automatiza en formatos estandarizados, reduciendo drásticamente la carga burocrática del profesorado.
-4. **Filtrado por Competencias Específicas (*Skill-Based Matchmaking*):**  
+4. **Filtrado por Competencias Específicas (*Skill-Based Matchmaking*):**
    Aprovechando el seguimiento académico del centro, las empresas no criban currículums ciegos, sino perfiles validados según los módulos formativos superados y habilidades técnicas reales asociadas a cada título formativo.
-5. **Enfoque Transversal Multidisciplinar:**  
+5. **Enfoque Transversal Multidisciplinar:**
    El sistema no se restringe a un solo sector (como el tecnológico), sino que incorpora taxonomías y competencias adaptadas a las 26 familias profesionales de la FP en España (Sanidad, Mecánica, Administración, Hostelería, etc.).
+
+# Incorporación del Feedback (Sprint Review 1)
+
+A partir de la sesión de revisión con el stakeholder, se reestructuró la propuesta:
+
+* **Eliminación de alternativas prescindibles:** Se suprimió la comparativa disyuntiva para defender de forma exclusiva la plataforma integral SaaS de ciclo completo.
+
+* **Eje innovador unificado:** Se consolidó la **Trazabilidad Unificada (triangulación Alumno – Centro – Empresa)** como propuesta diferencial única, supeditando a ella el cuaderno de bitácora, la automatización documental, el filtrado por competencias y el canal social activo.
+
+* **Definición del stack técnico:** Se fijó la arquitectura desacoplada React + Laravel REST API, incorporando **Laravel Reverb + Echo** para comunicación en tiempo real (muro y mensajería directa) y dejando como valoraciones técnicas la pasarela de firma digital y los proveedores cloud finales.
+
+
+# Arquitectura Modular del Sistema
+
+La solución se divide en cuatro módulos funcionales desacoplados que interactúan a través de la API REST y WebSockets:
+
+* **Módulo de Identidad y Roles (Core Auth):**
+  * Control de acceso basado en roles: Estudiante, Tutor de Centro, Tutor de Empresa y Administrador.
+  * Gestión de perfiles, permisos y autenticación mediante Laravel Sanctum.
+* **Módulo de Prácticas y Seguimiento (Triangulación):**
+  * Asignación y formalización de convenios / anexos.
+  * Cuaderno de bitácora digital periódico (registro del alumno, visto bueno del tutor laboral y validación docente).
+  * Evaluación final y rúbricas de competencias por familia profesional.
+* **Módulo Marketplace y Matching:**
+  * Publicación de vacantes y filtrado de candidatos por competencias técnicas (*skill-based*).
+  * Integración con Mapbox / OpenStreetMap para geolocalización de centros y empresas con cálculo de proximidad.
+* **Módulo de Comunicación en Tiempo Real:**
+  * Feed corporativo/educativo para anuncios y convocatorias.
+  * Mensajería instantánea 1 a 1 entre agentes mediante Laravel Reverb y Laravel Echo.
