@@ -1,5 +1,5 @@
 
-# .jar Company — Plataforma integral de gestión de prácticas formativas
+# PractiCatch · Plataforma integral de gestión de prácticas formativas
 
 ## 1. Necesidad detectada y contexto
 
@@ -55,7 +55,7 @@ Se apuesta directamente por este modelo integral frente a desarrollos parciales 
 
 2. **Entorno de comunidad y comunicación en tiempo real:** Integra un feed dinámico de publicaciones y mensajería instantánea privada, permitiendo a empresas, tutores y alumnos resolver dudas, compartir convocatorias y hacer networking sin depender de correos externos.
 
-3. **Modelo de negocio sostenible (SaaS B2B):** Permite monetizar mediante licencias de software para centros formativos y suscripciones de contratación para empresas, asegurando que el acceso y uso sea 100% gratuito para el estudiante.
+3. **Modelo de negocio sostenible (SaaS B2B):** Consultar empresas y ofertas es gratis para todos y las empresas publican sus ofertas sin coste. Los centros, públicos o privados, se suscriben para el seguimiento (12 € por alumno y curso) y las empresas pueden patrocinar centros (150 € por centro y año) para que sus ofertas aparezcan primero. Son precios hipotéticos que validaremos en el piloto. El uso es 100 % gratuito para el estudiante.
 
 4. **Escalabilidad horizontal:** Su arquitectura modular permite arrancar dando cobertura a todas las familias de Formación Profesional de España y expandirse progresivamente hacia las prácticas curriculares de grados y másteres universitarios.
 
@@ -71,7 +71,7 @@ La idea es que los tres puedan acceder a la información que les corresponda y r
 
 A partir de esta idea principal, hemos organizado el resto de las funcionalidades, como el cuaderno de bitácora digital, la gestión de documentos, la búsqueda de prácticas por competencias y la comunicación entre usuarios.
 
-Por último, hemos decidido utilizar **React para el frontend y Laravel para el backend**, conectados mediante una API REST. Para las funciones de comunicación en tiempo real utilizaremos Laravel Reverb y Echo. En cuanto a la base de datos, utilizaremos **Azure SQL Database** y tendremos previsto alojar la aplicación en Microsoft Azure. Todavía tenemos pendiente decidir cómo integraremos la firma digital.
+Por último, hemos decidido utilizar **React para el frontend y Laravel para el backend**, conectados mediante una API REST. Para las funciones de comunicación en tiempo real utilizaremos Laravel Reverb y Echo. En cuanto a la infraestructura, utilizaremos **MySQL** en una máquina virtual de Microsoft Azure, donde también alojaremos la aplicación. La firma digital certificada queda fuera de la primera versión.
 
 Con estos cambios buscamos tener una propuesta más concreta y evitar añadir funcionalidades que puedan complicar demasiado el desarrollo.
 
@@ -127,11 +127,11 @@ Hemos definido cuatro tipos de usuarios:
 
 - **Administrador:** gestionará los usuarios, las empresas, los centros y los permisos de la plataforma.
 
-Para la autenticación utilizaremos Laravel Sanctum, de manera que cada usuario pueda iniciar sesión de forma segura y acceder únicamente a la información que le corresponde.
+Para la autenticación utilizaremos Laravel Sanctum en modo SPA, con sesión por cookies, de manera que cada usuario pueda iniciar sesión de forma segura y acceder únicamente a la información que le corresponde.
 
-**Este será el primer módulo que desarrollaremos**, empezando por la creación de usuarios, el inicio de sesión y la asignación de roles, ya que las demás funciones dependen de estos permisos.
+En el primer sprint desarrollaremos un **inicio de sesión básico** con los cuatro roles, para que empresas y alumnos puedan operar en el Marketplace. La gestión completa de usuarios y los permisos detallados por rol llegarán en sprints posteriores.
 
-Para empezar planteamos un formulario de creación de usuarios, la posibilidad de asignar un rol y un inicio de sesión que lleve a cada persona a su panel correspondiente. También tendremos que comprobar que un alumno no pueda entrar en las opciones de administración o consultar información privada de otros estudiantes.
+Para empezar planteamos un inicio de sesión que lleve a cada persona a su panel correspondiente; mientras no esté el formulario de creación de usuarios, los usuarios de prueba se crearán con seeders. También tendremos que comprobar que un alumno no pueda entrar en las opciones de administración o consultar información privada de otros estudiantes.
 
 ### Módulo de prácticas y seguimiento
 
@@ -167,7 +167,7 @@ Las empresas podrán publicar sus ofertas indicando las competencias necesarias,
 
 También queremos incorporar un sistema de matching basado en competencias, que permita mostrar qué ofertas encajan mejor con cada estudiante.
 
-Además, tenemos previsto utilizar Mapbox u OpenStreetMap para mostrar la ubicación de las empresas y facilitar la búsqueda de prácticas cercanas.
+Además, utilizaremos OpenStreetMap para mostrar la ubicación de las empresas y facilitar la búsqueda de prácticas cercanas.
 
 En un primer momento, este sistema será sencillo, utilizando filtros y comparaciones de requisitos, dejando funcionalidades más avanzadas para futuras versiones.
 
@@ -195,23 +195,23 @@ Para garantizar una solución desacoplada, escalable y mantenible con soporte pa
 
 * **Backend:** **Laravel** (API REST estructurada para la lógica de negocio, enrutamiento seguro y orquestación de datos relacionales).
 
-* **Persistencia / Base de Datos:** **Azure SQL Database** (base de datos relacional gestionada en Microsoft Azure para almacenar usuarios, convenios, bitácoras, publicaciones, comentarios y mensajes).
+* **Persistencia / Base de Datos:** **MySQL** (base de datos relacional instalada en una máquina virtual de Microsoft Azure para almacenar usuarios, convenios, bitácoras, publicaciones, comentarios y mensajes).
 
-* **Seguridad y Autenticación:** **Laravel Sanctum** (autenticación y control de acceso según los roles: Alumno, Tutor de Centro, Tutor de Empresa y Administrador).
+* **Seguridad y Autenticación:** **Laravel Sanctum** en modo SPA, con sesión por cookies, y **Policies y Gates** de Laravel (autenticación y control de acceso según los roles: Alumno, Tutor de Centro, Tutor de Empresa y Administrador).
 
 * **Comunicación en Tiempo Real (Sockets):** **Laravel Reverb + Laravel Echo** (Event broadcasting y canales privados para mensajería directa instantánea y notificaciones en vivo sin recargar la interfaz).
 
 * **Integración con Servicios Externos (API de Terceros):**
 
-  * **Opción prioritaria:** **Mapbox / OpenStreetMap (Nominatim)** para geolocalización de centros y empresas, visualización interactiva de ofertas y cálculo de proximidad.
+  * **OpenStreetMap + Nominatim** para geolocalización de centros y empresas, visualización interactiva de ofertas y cálculo de proximidad.
 
-  * **(Pendiente de valorar)**: Integración de API de firma electrónica certificada (sandbox de Signaturit / DocuSign) para validación legal telemática de anexos.
+  * **(Fuera de la primera versión)**: Integración de API de firma electrónica certificada (sandbox de Signaturit / DocuSign) para validación legal telemática de anexos.
 
 * **Infraestructura y Despliegue:**
 
-  * Control de versiones bajo estándar Git Flow con commits y documentación en inglés.
+  * Control de versiones con Git Flow (ramas `main` y `develop`), una rama por issue e integración mediante pull request revisada por un compañero.
 
-  * **Microsoft Azure** como entorno previsto de despliegue y **Azure SQL Database** para la base de datos. Queda por concretar cómo se alojarán el frontend, el backend y el servicio de tiempo real.
+  * Despliegue en una **máquina virtual B1ms de Microsoft Azure** (con el crédito de Azure for Students durante el piloto), donde Nginx sirve el frontend React, la API Laravel, Reverb y MySQL.
 
 ### Viabilidad técnica y limitaciones principales
 
@@ -219,8 +219,8 @@ La propuesta es viable como desarrollo progresivo con las tecnologías elegidas,
 
 | Riesgo o limitación | Cómo lo abordaremos |
 |---|---|
-| Tiempo limitado del equipo | Priorizar usuarios y roles antes de añadir los demás módulos |
-| Integración de React, Laravel y Azure SQL | Comprobar las conexiones y la autenticación con pruebas sencillas desde el comienzo |
+| Tiempo limitado del equipo | Seguir el orden por sprints y dejar como reserva las historias que no sean críticas |
+| Integración de React, Laravel y MySQL | Comprobar las conexiones y la autenticación con pruebas sencillas desde el comienzo |
 | Datos personales y permisos | Aplicar accesos por rol, validar formularios y seguir las orientaciones de la AEPD |
 | Coste y configuración del alojamiento | Empezar con recursos mínimos y revisar importes con la [calculadora de Azure](https://azure.microsoft.com/es-es/pricing/calculator/) |
 | Firma electrónica y matching avanzado | Dejarlos fuera del primer alcance hasta confirmar su viabilidad |
@@ -244,7 +244,7 @@ Somos **tres integrantes**. Para organizarnos, repartimos el trabajo por áreas 
 | Backend y base de datos | Desarrollar la API con Laravel, la lógica de negocio y la gestión de datos |
 | Pruebas y documentación | Comprobar el funcionamiento, detectar errores y mantener la documentación |
 
-Aunque cada integrante tenga responsabilidades principales, todos podremos colaborar en pruebas e integración. Según el compromiso del equipo, contamos con **300 horas disponibles** (3 personas × 10 horas semanales × 10 semanas). La estimación técnica de **320 horas** del MVP supera esa disponibilidad en **20 horas**, por lo que tendremos que ajustar el alcance o redistribuir el esfuerzo antes de comprometernos con todas las tareas.
+Aunque cada integrante tenga responsabilidades principales, todos podremos colaborar en pruebas e integración. Según el compromiso del equipo, contamos con **300 horas disponibles** (3 personas × 10 horas semanales × 10 semanas). La estimación técnica inicial del MVP era de **320 horas**; las 20 horas de diferencia se cubren dejando fuera lo no crítico, que queda como reserva en el Product Backlog.
 
 ### Recursos tecnológicos
 
@@ -254,19 +254,19 @@ Las herramientas que hemos seleccionado son las siguientes:
 |---|---|
 | React | Desarrollo del frontend |
 | Laravel | Desarrollo del backend |
-| Azure SQL Database | Base de datos |
-| Microsoft Azure | Alojamiento previsto de la aplicación |
+| MySQL | Base de datos (en la máquina virtual de Azure) |
+| Microsoft Azure | Máquina virtual B1ms para el despliegue |
 | Laravel Sanctum | Autenticación |
 | Laravel Reverb y Echo | Mensajería y notificaciones |
 | GitHub | Control de versiones y trabajo en equipo |
 | Figma | Diseño de pantallas y prototipos |
-| Trello o GitHub Projects | Organización de las tareas |
+| GitHub Projects | Organización de las tareas por sprints |
 | Postman | Pruebas de la API |
-| Mapbox / OpenStreetMap | Geolocalización |
+| OpenStreetMap + Nominatim | Geolocalización |
 
 La mayoría son herramientas gratuitas o de código abierto, aunque algunos servicios de Azure podrían tener costes según la configuración que elijamos.
 
-En cuanto a los recursos materiales, necesitaremos principalmente nuestros ordenadores, conexión a Internet y un servidor donde podamos probar la aplicación.
+En cuanto a los recursos materiales, necesitaremos principalmente nuestros ordenadores, conexión a Internet y una máquina virtual de Azure donde desplegar y probar la aplicación.
 
 ### Métodos de trabajo
 
@@ -274,8 +274,8 @@ Para llevar el proyecto de forma organizada, utilizaremos los siguientes método
 
 | Método | Breve explicación |
 |---|---|
-| Scrum | Organizaremos el trabajo en sprints, fijando objetivos y revisando los resultados de cada uno. |
-| Kanban | Utilizaremos un tablero para ver las tareas pendientes, en progreso, en revisión y terminadas. |
+| Scrum | Organizaremos el trabajo en sprints de 2 semanas, fijando objetivos y revisando los resultados de cada uno. |
+| Tablero de GitHub Projects | Cada sprint se sigue en el tablero con las columnas Product Backlog, Sprint Backlog, In Progress, In Review y Done. |
 | Prototipado | Diseñaremos las pantallas principales en Figma antes de programarlas. |
 | Desarrollo incremental | Primero crearemos las funciones básicas y después añadiremos las demás. |
 | Pruebas funcionales | Comprobaremos que las funciones hacen lo que esperamos y corregiremos los errores detectados. |
@@ -286,88 +286,49 @@ Además, cada tarea del tablero tendrá una persona responsable, una breve descr
 
 ## 7. Presupuesto y Viabilidad Económica
 
-Aunque se trata de un proyecto académico de **tres integrantes**, hemos preparado una simulación para estimar el valor profesional del MVP y su posible rentabilidad. La dedicación pactada es de **300 horas en diez semanas**, mientras que la estimación completa del MVP es de **320 horas**: existe un desfase de 20 horas que deberemos resolver ajustando tareas o plazos.
+Al tratarse de un proyecto académico, no incluimos salarios: el MVP lo desarrollamos los tres integrantes con 300 horas de trabajo (3 personas × 10 horas semanales × 10 semanas, es decir, 5 sprints). Los costes se calculan con precios publicados en diciembre de 2026, y la infraestructura se basa en una máquina virtual de Azure que aloja también la base de datos MySQL.
 
-El modelo financiero dinámico completo se encuentra en el archivo Excel [Presupuesto_Rentabilidad_jar_Company.xlsx](./Presupuesto_Rentabilidad_jar_Company.xlsx), que permite modificar horas, tarifas, cuotas B2B, costes operativos y contingencia para comparar hipótesis. Los importes son estimaciones académicas, no ofertas cerradas de proveedores.
+### 7.1. Año 1 · Piloto gratuito (sin facturar)
 
----
-
-### 7.1. Costes de Desarrollo del Producto (MVP)
-
-Para estimar el valor del MVP usamos **320 horas** distribuidas en cinco actividades. Si los propios integrantes realizan el trabajo sin cobrar durante esta fase, el **desembolso inicial en salarios se supone de 0 €**, aunque el tiempo dedicado sigue teniendo un coste de oportunidad. Las tarifas son **supuestos del modelo**, no presupuestos solicitados a proveedores:
-
-| Actividad / Fase | Horas estimadas | Tarifa (€/h) | Valoración mercado (€) | Desembolso real caja (€) |
-| :--- | ---: | ---: | ---: | ---: |
-| Análisis y diseño (arquitectura, BD, prototipos) | 40 h | 20,00 € | 800,00 € | 0,00 € |
-| Desarrollo frontend (React, vistas, interacción) | 85 h | 22,00 € | 1.870,00 € | 0,00 € |
-| Desarrollo backend (Laravel, API REST, roles, sockets) | 100 h | 24,00 € | 2.400,00 € | 0,00 € |
-| Pruebas y seguridad (QA, permisos, protección de datos) | 55 h | 20,00 € | 1.100,00 € | 0,00 € |
-| Documentación y despliegue (memoria, repositorio, entorno) | 40 h | 20,00 € | 800,00 € | 0,00 € |
-| **Total Desarrollo Inicial (MVP)** | **320 h** | **21,78 €** | **6.970,00 €** | **0,00 €** |
-
----
-
-### 7.2. Costes de Infraestructura Inicial (Trimestre 1)
-
-Para el despliegue y puesta en marcha inicial de la plataforma durante los primeros 3 meses se han contemplado los siguientes recursos técnicos:
-
-| Recurso de Infraestructura | Periodo / Unidades | Coste unitario | Coste inicial (€) |
-| :--- | :---: | ---: | ---: |
-| Servidor cloud (arranque inicial) | 3 meses | 30,00 €/mes | 90,00 € |
-| Almacenamiento y copias de seguridad | 3 meses | 10,00 €/mes | 30,00 € |
-| Dominio web (.jarcompany / plataforma) | 1 año | 15,00 €/año | 15,00 € |
-| Servicio de correo transaccional / notificaciones | 3 meses | 10,00 €/mes | 30,00 € |
-| **Total Infraestructura Inicial (T1)** | — | — | **165,00 €** |
-
-**Importante:** este importe es una hipótesis de arranque y no incluye una cotización independiente de Azure SQL Database. Habrá que comprobar el coste real de base de datos, copias y despliegue antes de contratar servicios.
-
----
-
-### 7.3. Consolidado de Inversión Inicial (Valoración Teórica vs. Caja Real)
-
-Aplicando un **15 % de margen de contingencia** para posibles imprevistos, la comparativa entre el coste teórico si se subcontratara todo el proyecto y la necesidad real de caja al desarrollarlo el equipo fundador queda así:
-
-| Concepto Consolidado Inicial | Valoración teórica (€) | Desembolso real caja (€) |
-| :--- | ---: | ---: |
-| Subtotal Desarrollo Inicial (MVP) | 6.970,00 € | 0,00 € |
-| Subtotal Infraestructura Inicial (T1) | 165,00 € | 165,00 € |
-| **Subtotal antes de contingencia** | **7.135,00 €** | **165,00 €** |
-| Imprevistos / Contingencia (15 %) | 1.070,25 € | 24,75 € |
-| **Total Inversión Inicial Estimada** | **8.205,25 €** | **189,75 €** |
-
----
-
-### 7.4. Proyección operativa: desarrollo realizado por los socios (año 1)
-
-En el **escenario de bajo desembolso**, suponemos que el equipo realiza el desarrollo inicial sin cobrar y que .jar Company se financia mediante suscripciones: **120 €/mes por centro**, **60 €/mes por empresa** y acceso gratuito para estudiantes. Se supone que cada cliente de la tabla paga durante los tres meses del trimestre. Los clientes y los gastos son hipótesis, no contratos ni precios confirmados.
-
-| Trimestre | Centros activos | Empresas activas | Ingresos | Desembolsos con contingencia | Flujo neto | Acumulado |
-|---|---:|---:|---:|---:|---:|---:|
-| T1 (meses 1–3) | 2 | 5 | 1.620,00 € | 2.432,25 € | -812,25 € | -812,25 € |
-| T2 (meses 4–6) | 6 | 15 | 4.860,00 € | 3.087,75 € | +1.772,25 € | +960,00 € |
-| T3 (meses 7–9) | 14 | 35 | 11.340,00 € | 3.087,75 € | +8.252,25 € | +9.212,25 € |
-| T4 (meses 10–12) | 25 | 60 | 19.800,00 € | 3.087,75 € | +16.712,25 € | +25.924,50 € |
-| **Total año 1** | **25** | **60** | **37.620,00 €** | **11.695,50 €** | **+25.924,50 €** | **+25.924,50 €** |
-
-En este supuesto se conseguiría un flujo trimestral positivo y se recuperaría el déficit acumulado **en T2**, pero solo porque **no se paga el trabajo de desarrollo**. No equivale a recuperar la valoración teórica de 6.970 € ni garantiza que se alcancen las cifras de clientes previstas.
-
-### 7.5. Escenario alternativo con inversión empresarial elevada
-
-La captura `presupuesto.png` corresponde a **otro escenario**, que incluye una inversión inicial mucho mayor. No debe confundirse con el anterior:
-
-| Indicador del escenario alternativo | Resultado |
+| Concepto | Importe |
 |---|---:|
-| Costes totales del año 1 | 269.686,50 € |
-| Ingresos totales del año 1 | 37.620,00 € |
-| Resultado acumulado del año 1 | **-232.066,50 €** |
-| Primer trimestre con flujo positivo | T2 |
-| Punto de equilibrio acumulado | **No alcanzado en el año 1** |
+| Máquina virtual Azure B1ms (API, Reverb y MySQL) | 184,08 € |
+| IP pública estática (estimación) | 38,40 € |
+| Correo (Brevo) y mapas (OpenStreetMap) | 0 € |
+| Dominio .es (primer año) | 0,01 € |
+| Contingencia (10 %) | 22,25 € |
+| Crédito Azure for Students | −87,55 € |
+| **Desembolso real** | **157,19 €** |
 
-![Simulación de presupuesto y camino a la rentabilidad: escenario empresarial con inversión elevada](../Exploracion/img/presupuesto.png)
+El piloto cuesta unos 52 € por integrante.
 
-En este segundo escenario, casi todo el gasto se concentra en el primer trimestre. Aunque los trimestres siguientes tienen flujo positivo, **no se recupera la inversión durante el primer año**. Para utilizar este escenario como presupuesto definitivo habría que justificar en el Excel el desglose de los **258.928,25 €** previstos en T1, porque la captura no lo muestra.
+### 7.2. Año 2 · Lanzamiento comercial
 
-**Conclusión económica:** el Excel permite estudiar distintas hipótesis, pero todavía no podemos afirmar que la rentabilidad esté garantizada. La captación de clientes, el coste real de Azure y la contratación de servicios como la firma electrónica deberán validarse antes de lanzar el producto.
+| Concepto | Importe |
+|---|---:|
+| Infraestructura Azure | 222,48 € |
+| Renovación del dominio | 9,99 € |
+| Cuota de autónomo, 1 socio (tarifa plana de 88,64 €/mes) | 1.063,68 € |
+| Gestoría online (30,19 €/mes con IVA) | 362,28 € |
+| Registro de marca en la OEPM (electrónico) | 127,88 € |
+| Contingencia (10 %) | 178,63 € |
+| **Total año 2** | **1.964,94 €** |
+
+Casi todo el coste del año 2 corresponde a la cuota de autónomo y a la gestoría, que solo se pagan cuando empezamos a facturar. Las suscripciones y los patrocinios se cobran por transferencia, sin comisiones.
+
+### 7.3. Rentabilidad
+
+Para cubrir los costes del año 2 bastan 164 alumnos suscritos, menos que un solo centro pequeño.
+
+| Escenario | Centros | Alumnos | Patrocinios | Resultado |
+|---|---:|---:|---:|---:|
+| Pesimista | 1 | 150 | 0 | −165 € |
+| Base | 3 | 900 | 3 | +9.285 € |
+| Optimista | 6 | 1.800 | 8 | +20.835 € |
+
+En los años 3 y 4, el objetivo es que los tres cobremos un sueldo de desarrollador junior (unos 98.400 € al año con Seguridad Social y gastos). Para ello harían falta 8.198 alumnos en 28 centros, menos del 1 % del mercado.
+
+*Precios y escenarios hipotéticos que validaremos en el piloto, con centros de 300 alumnos de media.*
 
 ## 8. Diseño y funcionamiento de la plataforma
 
@@ -375,14 +336,14 @@ Para explicar mejor cómo funcionará nuestra propuesta, hemos preparado dos dia
 
 ### Diagrama de arquitectura general
 
-Este diagrama muestra cómo se conectarán las tecnologías elegidas. Los usuarios utilizarán una interfaz hecha con React, que se comunicará con Laravel mediante una API REST. Azure SQL Database almacenará la información y Laravel Reverb y Echo permitirán enviar mensajes y notificaciones en tiempo real.
+Este diagrama muestra cómo se conectarán las tecnologías elegidas. Los usuarios utilizarán una interfaz hecha con React, que se comunicará con Laravel mediante una API REST. MySQL, en la máquina virtual de Azure, almacenará la información y Laravel Reverb y Echo permitirán enviar mensajes y notificaciones en tiempo real.
 
 ```mermaid
 flowchart LR
     U["Usuarios: Alumno, Tutores y Administrador"]
     FE["Frontend: React + Laravel Echo"]
     API["Backend: Laravel + Sanctum + API REST"]
-    DB[("Azure SQL Database")]
+    DB[("MySQL en Azure")]
     WS["Laravel Reverb: WebSockets"]
     U --> FE
     FE <-->|API REST| API
@@ -448,31 +409,31 @@ Hemos preparado cinco wireframes para mostrar la organización de las pantallas 
 
 #### Inicio de sesión
 
-![Wireframe de inicio de sesión de .jar Company](../Exploracion/img/inicio_sesion.png)
+![Wireframe de inicio de sesión de .jar Company](../01-exploracion/img/inicio_sesion.png)
 
 Esta será la pantalla de acceso común. Los usuarios introducirán su correo y contraseña y, una vez identificados, accederán al panel correspondiente a su rol. También se muestra cómo se avisará si las credenciales son incorrectas.
 
 #### Creación y gestión de usuarios
 
-![Wireframe del panel de administración y gestión de usuarios](../Exploracion/img/gestion_usuarios.png)
+![Wireframe del panel de administración y gestión de usuarios](../01-exploracion/img/gestion_usuarios.png)
 
-Desde este panel, el administrador podrá consultar, buscar y crear usuarios, asignarles un rol y asociarlos a un centro o empresa. Es una de las pantallas prioritarias porque hemos decidido comenzar el desarrollo por la gestión de usuarios y permisos.
+Desde este panel, el administrador podrá consultar, buscar y crear usuarios, asignarles un rol y asociarlos a un centro o empresa. Lo desarrollaremos en el último sprint; mientras tanto, los usuarios de prueba se crearán directamente en la base de datos.
 
 #### Panel del alumno: ofertas y empresas cercanas
 
-![Wireframe del panel del alumno y búsqueda de ofertas](../Exploracion/img/alumno.png)
+![Wireframe del panel del alumno y búsqueda de ofertas](../01-exploracion/img/alumno.png)
 
 El alumno podrá ver su perfil, sus competencias y las ofertas disponibles. También tendrá filtros de búsqueda y un mapa de empresas cercanas para encontrar prácticas que encajen con su formación.
 
 #### Bitácora digital y trazabilidad unificada
 
-![Wireframe de la bitácora y trazabilidad del alumno](../Exploracion/img/bitacora.png)
+![Wireframe de la bitácora y trazabilidad del alumno](../01-exploracion/img/bitacora.png)
 
 El alumno podrá registrar las actividades realizadas, consultar sus horas y comprobar si los tutores las han validado o han pedido correcciones. A la derecha se muestra el historial de intervenciones de los distintos participantes, que es una parte central de nuestra propuesta.
 
 #### Panel del tutor de empresa
 
-![Wireframe del panel del tutor de empresa](../Exploracion/img/tutor.png)
+![Wireframe del panel del tutor de empresa](../01-exploracion/img/tutor.png)
 
 El tutor podrá consultar los alumnos asignados, revisar sus bitácoras, gestionar validaciones y acceder a convenios y evaluaciones. También dispondrá de un espacio para comunicarse con los participantes de las prácticas.
 
@@ -484,25 +445,25 @@ Para no intentar desarrollar todas las funcionalidades a la vez, vamos a trabaja
 
 Nuestra prioridad será conseguir una primera versión funcional que permita demostrar la idea principal del proyecto: el seguimiento completo de unas prácticas entre alumno, centro y empresa.
 
-**Hemos decidido que lo primero será crear los usuarios y sus roles**, para que después podamos desarrollar el resto de funciones teniendo ya controlado el acceso a cada parte de la plataforma.
+**Hemos decidido empezar por el Marketplace**, porque es lo que atrae a centros y empresas a la plataforma: sin ofertas no hay prácticas que seguir. El primer sprint incluye también un inicio de sesión básico con los cuatro roles.
 
-Hemos planteado el siguiente orden de trabajo:
+Trabajaremos en 5 sprints de 2 semanas, del 8 de enero al 18 de marzo de 2027:
 
-| Fase | Trabajo principal |
+| Sprint | Trabajo principal |
 |---|---|
-| 1 | Creación de usuarios, autenticación y gestión de roles |
-| 2 | Gestión de empresas, centros, alumnos y asignaciones |
-| 3 | Desarrollo del cuaderno de bitácora y validaciones |
-| 4 | Marketplace, ofertas y comunicación |
-| 5 | Integración, pruebas y correcciones |
+| Sprint 1 | Base técnica (React + Laravel + MySQL en Azure), modelo de datos, inicio de sesión y primeras ofertas |
+| Sprint 2 | Marketplace y Matching: perfil por competencias, filtros, mapa y candidaturas |
+| Sprint 3 | Prácticas y Seguimiento: asignaciones, convenios, bitácora y validación dual |
+| Sprint 4 | Trazabilidad, evaluación final y chat en tiempo real |
+| Sprint 5 | Gestión de usuarios, integración, pruebas y cierre |
 
 Las funciones más avanzadas, como el matching inteligente, la firma digital integrada o algunas características sociales, se podrán ampliar cuando tengamos funcionando la base del sistema.
 
-Para controlar el avance utilizaremos un tablero ágil con tareas pendientes, en progreso, en revisión y completadas. En la entrega final añadiremos el enlace y una captura del tablero, con tareas, responsables y revisiones de las iteraciones realmente realizadas; no los incluimos todavía porque no están verificados.
+Para controlar el avance utilizamos un tablero en GitHub Projects con las columnas Product Backlog, Sprint Backlog, In Progress, In Review y Done, y una iteración por sprint. Las tareas, sus responsables y las revisiones de cada sprint quedan registradas en el propio tablero.
 
 ### Alcance de la primera versión
 
-Aunque la plataforma esté pensada para gestionar todo el ciclo de las prácticas, no intentaremos implementar todos los módulos al mismo tiempo. En la primera versión daremos prioridad a la autenticación, los roles, la asignación de prácticas y el seguimiento mediante la bitácora. El marketplace y la comunicación se irán incorporando progresivamente. Las integraciones de firma digital y el matching avanzado quedan como ampliaciones.
+Aunque la plataforma esté pensada para gestionar todo el ciclo de las prácticas, no intentaremos implementar todos los módulos al mismo tiempo. Empezaremos por la base técnica y el Marketplace, con un inicio de sesión básico, y después desarrollaremos la asignación de prácticas y el seguimiento mediante la bitácora. La gestión completa de usuarios y la comunicación se irán incorporando progresivamente. Las integraciones de firma digital y el matching avanzado quedan como ampliaciones.
 
 Esta decisión nos permitirá mostrar primero el funcionamiento de nuestra idea principal y comprobar que los tres tipos de participantes pueden intervenir en el proceso con sus permisos correspondientes.
 
@@ -512,11 +473,11 @@ Hemos definido las **épicas** del proyecto y los criterios que usaremos para co
 
 | Épica | Definition of Done en la fase de diseño | Comprobación cuando se programe |
 |---|---|---|
-| Identidad y roles | Cuatro perfiles, permisos, flujo de acceso y wireframes revisados | Inicio de sesión válido, errores controlados y acceso denegado a usuarios sin permisos |
-| Gestión de prácticas | Recorrido de asignación, documentos, responsables y estados descritos | Una práctica se puede asignar y consultar según el rol |
-| Bitácora y trazabilidad | Registro de actividad, estados y validaciones explicados en el diagrama | Se guarda la actividad, se revisa y queda constancia de quién la validó |
-| Marketplace | Datos de ofertas, filtros y candidatura definidos | Se pueden publicar, filtrar y solicitar ofertas |
-| Comunicación | Participantes autorizados y tipos de mensajes definidos | Los mensajes llegan al destinatario correcto sin exponer conversaciones ajenas |
+| E0 · Base técnica | Stack, despliegue en Azure y modelo de datos inicial definidos | React, Laravel y MySQL conectados en Azure y `php artisan migrate:fresh --seed` sin errores |
+| E1 · Marketplace y Matching | Taxonomía de competencias, filtros de geolocalización y flujo de candidatura definidos | Búsqueda por competencias funcionando, mapa con OpenStreetMap y postulación en un clic |
+| E2 · Prácticas y Seguimiento | Ciclo de asignación, estados del convenio y flujo de validación dual diagramados | CRUD de asignaciones, bitácora guardada en MySQL con transacciones y registro de validaciones auditable |
+| E3 · Identidad y Roles | Cuatro perfiles definidos, matriz de permisos (RBAC) cerrada y wireframes de acceso aprobados | Autenticación con Laravel Sanctum, control de excepciones y bloqueo de rutas no autorizadas |
+| E4 · Comunicación en tiempo real | Matriz de comunicación autorizada, canales 1 a 1 y avisos institucionales definidos | WebSockets con Reverb + Echo, entrega en tiempo real y aislamiento entre entidades |
 
 Además, **todas las épicas** deberán tener la documentación actualizada, una revisión del equipo y pruebas acordes con su alcance antes de considerarse terminadas. En esta entrega evaluamos **la propuesta y su diseño**, no una aplicación ya implementada.
 
@@ -528,8 +489,8 @@ Hemos incorporado el feedback recibido durante las revisiones, establecido los c
 
 También hemos definido el funcionamiento de las principales funcionalidades y preparado los diagramas y wireframes de las pantallas que necesitará la aplicación.
 
-Consideramos que lo más importante es comenzar por **la creación de usuarios, la autenticación y los roles**, para después desarrollar la parte de gestión y seguimiento de prácticas, ya que es donde se encuentra el principal valor de nuestro proyecto.
+Empezaremos por **el Marketplace y un inicio de sesión básico**, porque es lo que atrae a centros y empresas a la plataforma, y después desarrollaremos la gestión y el seguimiento de prácticas, que es donde se encuentra el principal valor de nuestro proyecto.
 
 Con esta planificación tenemos una base más clara para comenzar la implementación en las siguientes fases, aunque todavía tendremos que ajustar algunos detalles conforme avancemos en el desarrollo.
 
-Ya hemos preparado los diagramas de arquitectura y funcionamiento y hemos incorporado los primeros wireframes. Como siguientes pasos, revisaremos el tablero ágil, validaremos los supuestos económicos y utilizaremos este material para la presentación final.
+Ya hemos preparado los diagramas de arquitectura y funcionamiento y hemos incorporado los primeros wireframes. Como siguientes pasos, arrancaremos el Sprint 1 el 8 de enero de 2027 y validaremos los supuestos económicos durante el piloto.
