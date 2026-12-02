@@ -18,11 +18,11 @@ Bienvenido al repositorio oficial de **.jar Company**.
 
 * **Contrato de equipo:** Puedes consultar y descargar el documento firmado de acuerdos y normativas internas del equipo en el siguiente enlace:
 
-[Ver Contrato de Equipo](./Contrato.pdf)
+[Ver Contrato de Equipo](./docs/equipo/Contrato.pdf)
 
 ---
 
-[Acceso al Pitch Deck](./Exploracion/Exploracion_del_Sector.md)
+[Acceso al Pitch Deck](./docs/01-exploracion/Exploracion_del_Sector.md)
 
 ---
 
